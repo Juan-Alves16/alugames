@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AluGames</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body class="body">
+    <main class="container main">
+        <img src="img/logo.svg" alt="Logo AluGames">
+        <section class="divisor">
+            <div class="divisor__line"></div>
+            <img src="img/fade_bar.svg" alt="Visual bar" class="divisor__bar">
+            <div class="divisor__line"></div>
+        </section>
+        <h1 class="page-title">Aluguel de <span class="page-title__emphasis">boardgames</span></h1>
+        <section class="dashboard">
+            <ul class="dashboard__items">
+                <li class="dashboard__items__item" id="game-1">
+                    <div class="dashboard__item__img">
+                        <img src="img/monopoly.png" alt="Capa jogo Monopoly">
+                    </div>
+                    <p class="dashboard__item__name">Monopoly</p>
+                    <a onclick="return alterarStatus(1)" href="#" class="dashboard__item__button">Alugar</a>
+                    <p class="dashboard__item__deadline" id="deadline-game-1" aria-live="polite" hidden></p>
+                </li>
+                <li class="dashboard__items__item" id="game-2">
+                    <div class="dashboard__item__img">
+                        <img src="img/ticket_to_ride.png" alt="Capa jogo Ticket to Ride">
+                    </div>
+                    <p class="dashboard__item__name">Ticket to Ride</p>
+                    <a onclick="return alterarStatus(2)" href="#" class="dashboard__item__button">Alugar</a>
+                    <p class="dashboard__item__deadline" id="deadline-game-2" aria-live="polite" hidden></p>
+                </li>
+                <li class="dashboard__items__item" id="game-3">
+                    <div class="dashboard__item__img dashboard__item__img--rented">
+                        <img src="img/takenoko.png" alt="Capa jogo Takenoko">
+                    </div>
+                    <p class="dashboard__item__name">Takenoko</p>
+                    <a onclick="return alterarStatus(3)" href="#" class="dashboard__item__button dashboard__item__button--return">Devolver</a>
+                    <p class="dashboard__item__deadline" id="deadline-game-3" aria-live="polite" hidden></p>
+                </li>
+            </ul>
+        </section>
+        <img src="img/hachuras.svg" alt="Visual hachuras" class="hachuras">
+    </main>
+
+    <section class="rental-screen" id="rental-screen" aria-labelledby="rental-title" hidden>
+        <div class="rental-screen__panel">
+            <h2 class="rental-screen__title" id="rental-title">
+                Por quanto tempo vai alugar <span id="rental-game-name"></span>?
+            </h2>
+            <form id="rental-form">
+                <label class="rental-screen__label" for="return-date">Data prevista para devolução</label>
+                <input class="rental-screen__date" id="return-date" name="return-date" type="date" required>
+                <p class="rental-screen__help" id="return-date-help">
+                    Escolha uma data entre hoje e o próximo mês.
+                </p>
+                <div id="same-day-hours-group" hidden>
+                    <label class="rental-screen__label" for="same-day-hours">
+                        Por quantas horas?
+                    </label>
+                    <select class="rental-screen__date" id="same-day-hours" name="same-day-hours" disabled>
+                        <option value="">Selecione a quantidade de horas</option>
+                    </select>
+                    <p class="rental-screen__help" id="same-day-hours-help"></p>
+                </div>
+                <div class="rental-screen__actions">
+                    <button class="rental-screen__button rental-screen__button--cancel" id="cancel-rental" type="button">
+                        Cancelar
+                    </button>
+                    <button class="rental-screen__button" type="submit">Continuar</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="rental-screen" id="return-confirmation-screen" aria-labelledby="return-confirmation-title" hidden>
+        <div class="rental-screen__panel" role="dialog" aria-modal="true">
+            <h2 class="rental-screen__title" id="return-confirmation-title">Confirmar devolução</h2>
+            <p class="rental-screen__help">
+                Tem certeza de que deseja devolver <strong id="return-game-name"></strong>?
+            </p>
+            <div class="rental-screen__actions">
+                <button class="rental-screen__button rental-screen__button--cancel" id="cancel-return" type="button">
+                    Não, continuar alugado
+                </button>
+                <button class="rental-screen__button" id="confirm-return" type="button">
+                    Sim, devolver
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
